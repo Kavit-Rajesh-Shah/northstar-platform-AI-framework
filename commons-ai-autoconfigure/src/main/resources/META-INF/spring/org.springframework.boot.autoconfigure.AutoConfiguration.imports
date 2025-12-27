@@ -1,0 +1,2 @@
+com.arch.northstar.ai.autoconfigure.AiAutoConfiguration
+com.arch.northstar.ai.autoconfigure.config.AiContextAutoConfiguration

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent AI reactor -->
+    <parent>
+        <groupId>com.arch.northstar.ai</groupId>
+        <artifactId>northstar-ai-platform</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>northstar-ai-bom</artifactId>
+    <packaging>pom</packaging>
+
+    <name>Northstar AI Platform – BOM</name>
+    <description>
+        Bill of Materials for the Northstar AI Platform.
+        Aligns versions for AI foundation, LLM access, observability,
+        and auto-configuration modules.
+    </description>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- =============================== -->
+            <!-- AI Foundation -->
+            <!-- =============================== -->
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-context</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-observability-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- =============================== -->
+            <!-- LLM -->
+            <!-- =============================== -->
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-llm-spi</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-llm-springai-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- =============================== -->
+            <!-- Auto-configuration -->
+            <!-- =============================== -->
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-autoconfigure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+</project>

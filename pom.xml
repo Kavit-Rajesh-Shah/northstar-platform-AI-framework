@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- AI Platform Coordinates -->
+    <groupId>com.arch.northstar.ai</groupId>
+    <artifactId>northstar-ai-platform</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Northstar AI Platform</name>
+    <description>
+        Northstar AI Platform providing LLM, RAG, ETL, Agentic AI,
+        Observability, and MCP capabilities.
+        Built on top of the Northstar Core Platform.
+    </description>
+
+    <!-- Shared Properties -->
+    <properties>
+        <java.version>17</java.version>
+        <!-- Align with Core Platform -->
+        <northstar.core.version>1.0.0</northstar.core.version>
+        <!-- Spring AI (internal only) -->
+        <spring.ai.version>1.1.0</spring.ai.version>
+    </properties>
+
+    <!-- Reactor Modules -->
+    <modules>
+        <!-- Foundation -->
+        <module>commons-ai-core</module>
+        <module>commons-ai-context</module>
+        <module>commons-ai-observability-core</module>
+
+        <!-- LLM -->
+        <module>commons-ai-llm-spi</module>
+        <module>commons-ai-llm-springai-starter</module>
+        <module>commons-ai-autoconfigure</module>
+
+        <!-- ETL / RAG -->
+<!--        <module>commons-ai-etl-core</module>-->
+<!--        <module>commons-ai-etl-spi</module>-->
+<!--        <module>commons-ai-embedding-spi</module>-->
+<!--        <module>commons-ai-rag-starter</module>-->
+
+        <!-- Agentic AI -->
+<!--        <module>commons-ai-agent-core</module>-->
+<!--        <module>commons-ai-agent-spi</module>-->
+<!--        <module>commons-ai-agent-embabel</module>-->
+
+        <!-- MCP -->
+<!--        <module>commons-ai-mcp-core</module>-->
+<!--        <module>commons-ai-mcp-server</module>-->
+
+        <!-- BOM -->
+        <module>northstar-ai-bom</module>
+    </modules>
+
+    <!-- Dependency Management -->
+    <dependencyManagement>
+        <dependencies>
+
+            <!-- Import Northstar Core BOM -->
+            <dependency>
+                <groupId>com.arch.northstar.platform</groupId>
+                <artifactId>northstar-core-bom</artifactId>
+                <version>${northstar.core.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring AI BOM (internal) -->
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring.ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-context</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-observability-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-llm-spi</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-llm-springai-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.arch.northstar.ai</groupId>
+                <artifactId>commons-ai-autoconfigure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Build (shared for all AI modules) -->
+    <build>
+        <pluginManagement>
+            <plugins>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
+                    </configuration>
+                </plugin>
+
+            </plugins>
+        </pluginManagement>
+    </build>
+
+</project>

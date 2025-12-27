@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.arch.northstar.ai</groupId>
+        <artifactId>northstar-ai-platform</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>commons-ai-observability-core</artifactId>
+
+    <name>Northstar AI – Observability Core</name>
+    <description>
+        Canonical observability model and SPI for AI operations.
+        Defines AI observations without binding to any metrics,
+        logging, or tracing backend.
+    </description>
+
+    <dependencies>
+
+        <!-- AI Domain -->
+        <dependency>
+            <groupId>com.arch.northstar.ai</groupId>
+            <artifactId>commons-ai-core</artifactId>
+        </dependency>
+
+        <!-- AI Context -->
+        <dependency>
+            <groupId>com.arch.northstar.ai</groupId>
+            <artifactId>commons-ai-context</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>
